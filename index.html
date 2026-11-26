@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="color-scheme" content="light">
+<title>Growth Audit — The Independent</title>
+<meta name="description" content="The Independent shows every new install seven tour screens and asks nothing, then opens Become a member on Standard Monthly. Here is a first launch that asks what they read and answers it, in The Independent's own design.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Shell: white page, The Independent's ink and their red as the one accent.
+   Phone: their onboarding maroon, the #343434 membership sheet, the #71051B button, the teal close circle. */
+:root{
+  color-scheme:only light;
+  --ink:#141414; --ink-soft:#2A2A2A; --muted:rgba(20,20,20,.62); --faint:rgba(20,20,20,.22); --line:rgba(20,20,20,.09);
+  --soft:#FAFAFA; --cream:#F3F1F1; --cream2:#E8E4E4; --white:#FFFFFF;
+  --gold:#D7182A; --gold-lift:#B0101F; --gold-soft:#FBE3E5;
+  --mark:linear-gradient(transparent 60%,rgba(215,24,42,.24) 60%);
+  --f:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --fs:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --fp:'Source Sans 3',-apple-system,'Helvetica Neue',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:var(--f);color:var(--ink-soft);background:var(--white);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img,video{display:block}
+em.g{font-style:normal;background:var(--mark);padding:0 2px}
+.hero em.g{background:none;color:#FF8A95}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+
+/* ---- top bar ---- */
+.nav{position:sticky;top:0;z-index:50;padding:12px 12px 0}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 10px 0 22px;height:60px;display:flex;align-items:center;gap:14px;background:rgba(243,241,241,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 1px 0 var(--line)}
+@media(max-width:700px){.nav-in{padding:0 8px 0 16px;gap:8px}}
+.logo{width:150px;height:24px;background:var(--ink);-webkit-mask:url(img/logo-a.png?v=2) left center/contain no-repeat;mask:url(img/logo-a.png?v=2) left center/contain no-repeat;flex:none}
+@media(max-width:400px){.logo{width:112px}}
+.nav-in .sep{width:1px;height:20px;background:var(--faint)}
+.nav-in .lbl{font-size:14px;color:var(--muted);white-space:nowrap}
+@media(max-width:760px){.nav-in .sep,.nav-in .lbl{display:none}}
+.tabs{margin-left:auto;display:flex;gap:2px}
+.tabs button{height:40px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:500;color:var(--muted)}
+@media(max-width:400px){.tabs button{padding:0 10px;font-size:14px}}
+.tabs button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(20,20,20,.1)}
+.demo{height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+.demo:hover{background:#000}
+@media(max-width:560px){.nav .demo{display:none}}
+.view{display:none}.view.on{display:block}
+
+/* ======================= OVERVIEW ======================= */
+.maroon{background:linear-gradient(180deg,#4A0413 0%,#6A061C 100%)}
+.hero-frame{margin:-72px 12px 0;border-radius:20px;overflow:hidden;position:relative;color:#fff;min-height:720px;display:flex;align-items:flex-end}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,2,10,.9) 0%,rgba(40,2,10,.55) 55%,rgba(40,2,10,.1) 100%);pointer-events:none}
+.hero-eagle{position:absolute;right:-60px;top:40px;width:720px;height:680px;background:rgba(255,255,255,.12);-webkit-mask:url(img/eagle-a.png?v=2) center/contain no-repeat;mask:url(img/eagle-a.png?v=2) center/contain no-repeat;pointer-events:none}
+.ticker{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ticker span{position:absolute;left:100%;white-space:nowrap;font:700 26px/1 var(--fs);color:rgba(255,255,255,.12);animation:fly linear infinite}
+@keyframes fly{to{transform:translateX(calc(-100vw - 120%))}}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none;left:auto;right:8%}}
+.hero-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:end;padding-top:150px;padding-bottom:56px}
+@media(max-width:900px){.hero-frame{min-height:0}.hero-in{grid-template-columns:1fr;padding-top:120px;padding-bottom:36px}}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:500}
+.hero h1{font-size:clamp(38px,5.2vw,68px);line-height:1.04;font-weight:600;letter-spacing:-.03em;margin-top:16px;max-width:820px}
+.hero .lead{font-size:clamp(17px,1.7vw,19px);line-height:1.55;margin-top:20px;max-width:660px;color:rgba(255,255,255,.86)}
+.cta-row{display:flex;gap:10px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn-w{height:50px;padding:0 24px;border-radius:999px;background:#fff;color:var(--ink);font-size:17px;font-weight:500;display:inline-flex;align-items:center;gap:10px}
+.btn-w:hover{background:var(--cream)}
+.btn-o{height:50px;padding:0 22px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:17px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.btn-o:hover{background:rgba(255,255,255,.24)}
+.byline{margin-top:16px;font-size:14px;color:rgba(255,255,255,.66)}
+.fan{position:relative;height:400px}
+.fan img{position:absolute;width:176px;aspect-ratio:923/1860;object-fit:cover;object-position:top;border-radius:18px;border:4px solid #2a0a10;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.fan .j{width:84px;height:84px;border-radius:22px;border:0;aspect-ratio:auto;left:40%;bottom:0;z-index:4}
+@media(max-width:900px){.fan{height:290px}.fan img{width:124px;border-width:3px;border-radius:13px}.fan .j{width:62px;height:62px;border-radius:16px}}
+
+.stats{margin:12px 12px 0;border-radius:20px;background:var(--cream)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 18px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.stat b i{font-style:normal;color:var(--gold)}
+.stat span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.35}
+@media(max-width:800px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}}
+
+.sec{padding:96px 0}
+@media(max-width:700px){.sec{padding:64px 0}}
+.sec-h{font-size:clamp(30px,3.9vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.03em;max-width:900px;color:var(--ink)}
+.sec-h b{font-weight:600;color:var(--muted)}
+.sec-p{font-size:18px;line-height:1.6;color:var(--muted);margin-top:18px;max-width:780px}
+.kick{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:14px}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.flowp{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.flowp div{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink-soft);line-height:1.45}
+.flowp i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.flowp b{font-weight:600;color:var(--ink)}
+.flowp .k2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-top:8px}
+.note{background:var(--cream);border-radius:16px;padding:22px 24px}
+.note h4{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.note h4 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px}
+.note p{font-size:15px;color:var(--muted);line-height:1.55}
+.note+.note{margin-top:10px}
+
+/* your ads */
+.lib{background:var(--cream);border-radius:20px;padding:32px;margin-top:20px;display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start}
+.lib:first-of-type{margin-top:44px}
+@media(max-width:900px){.lib{grid-template-columns:1fr;padding:16px}}
+.vid{position:relative;border-radius:14px;overflow:hidden;background:#2a0a10;aspect-ratio:16/10;display:flex;justify-content:center}
+.vid video,.vid>img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.vid.fb{background:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;aspect-ratio:auto}
+.vid.fb img{width:100%;height:auto;border-radius:8px}
+.vid .tag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.06em;padding:5px 10px;border-radius:999px;display:flex;gap:6px;align-items:center;z-index:2}
+.vid .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#1877F2)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.strip img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
+.adb .hook{font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--ink);font-family:var(--fs)}
+.adb .meta{font-size:13.5px;color:var(--muted);margin-top:10px}
+.adb dl{margin-top:8px;font-size:15px;line-height:1.5}
+.adb dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:14px;font-weight:600}
+.adb dd{color:var(--ink-soft)}
+.adb .go{margin-top:20px}
+.adb .go button{height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:500}
+.lib-foot{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.55;max-width:880px}
+
+/* the five ideas */
+.list{margin-top:40px;display:flex;flex-direction:column;max-width:980px;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 6px;cursor:pointer;border-bottom:1px solid var(--line);transition:background .2s}
+.it:hover{background:var(--soft)}
+@media(max-width:600px){.it{grid-template-columns:40px 1fr;gap:10px}}
+.it .em{font-size:22px;font-weight:600;color:var(--muted);letter-spacing:-.02em;padding-top:2px}
+.it h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+.it p{font-size:15.5px;color:var(--muted);margin-top:6px;line-height:1.55;max-width:780px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;flex-wrap:wrap}
+.out{display:inline-flex;align-items:baseline;gap:8px;background:var(--gold-soft);color:#8A0C18;padding:5px 12px;border-radius:999px;font-weight:600;font-size:14.5px}
+.out small{font-weight:400;font-size:12.5px}
+.see{font-size:14.5px;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+
+/* the outcome */
+.outc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+@media(max-width:860px){.outc{grid-template-columns:1fr}}
+.osh{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px}
+.osh>img{position:absolute;left:50%;top:20px;width:70%;max-width:400px;transform:translateX(-50%);opacity:.95}
+.osh::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,2,10,.97) 38%,rgba(40,2,10,.1) 80%)}
+.osh>*:not(img){position:relative;z-index:2}
+.osh .k{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.osh h3{font-size:30px;font-weight:600;letter-spacing:-.03em;margin-top:8px;line-height:1.15;max-width:460px}
+.osh .nums{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.osh .nums div{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 20px;min-width:130px}
+.osh .nums b{display:block;font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1;color:#FF8A95}
+.osh .nums span{font-size:13.5px;color:rgba(255,255,255,.8)}
+.osh .cap{font-size:14.5px;color:rgba(255,255,255,.78);margin-top:18px;line-height:1.5;max-width:470px}
+.dos{display:flex;flex-direction:column;gap:12px}
+.do{background:var(--cream);border-radius:20px;padding:24px 26px;flex:1}
+.do .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:6px}
+.do h4{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.do p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+.endcta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.btn-k{height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;font-size:17px;font-weight:500;display:inline-flex;align-items:center}
+.btn-k:hover{background:#000}
+.btn-l{height:52px;padding:0 24px;border-radius:999px;background:var(--cream);color:var(--ink);font-size:17px;font-weight:500;display:inline-flex;align-items:center;text-decoration:none}
+.foot{font-size:13px;color:var(--muted);line-height:1.6;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:36px}
+
+/* ======================= PROTOTYPE VIEW ======================= */
+.pwv{padding-top:48px;padding-bottom:70px}
+.pwv h1{font-size:clamp(34px,4.6vw,56px);font-weight:600;line-height:1.04;letter-spacing:-.03em;color:var(--ink)}
+.pwv h1 b{font-weight:600;color:var(--muted)}
+.pwv .sub{font-size:18px;color:var(--muted);margin-top:14px;max-width:820px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.seg{display:inline-flex;background:var(--cream);border-radius:999px;padding:3px}
+.seg button{height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(20,20,20,.12)}
+.wt{height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.wt.on{background:var(--gold);color:#fff}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps button{height:44px;padding:0 16px;border-radius:999px;background:var(--cream);font-size:15px;font-weight:500;color:var(--ink-soft);transition:all .15s}
+.steps button:hover{background:var(--cream2)}
+.steps button.on{background:var(--ink);color:#fff}
+.steps button.td{background:#fff;box-shadow:inset 0 0 0 1.5px var(--faint);color:var(--muted)}
+.steps button.td.on{background:var(--muted);color:#fff;box-shadow:none}
+.stcap{margin-top:14px;font-size:15.5px;color:var(--muted);min-height:24px;max-width:920px}
+.stcap b{font-weight:600;color:var(--ink)}
+.dcap{margin-top:14px;height:0;overflow:hidden;transition:height .25s}
+.dcap.on{height:58px}
+.dcap-in{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:16px;padding:0 18px;height:58px;font-size:15px}
+.dcap-in .pr{flex:none;width:120px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.dcap-in .pr i{display:block;height:100%;width:0;background:#FF5A67;transition:width .3s}
+.dcap-in span{flex:1}
+@media(max-width:600px){.dcap.on{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0}.dcap-in{font-size:13.5px}}
+.trio{display:flex;gap:28px;justify-content:center;margin-top:26px;--sc:.8}
+@media(max-width:899px){.trio{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px;margin-left:-16px;margin-right:-16px;gap:16px}}
+.tcol{flex:none;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center}
+.apill{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border-radius:999px;background:var(--cream);font-size:13.5px;font-weight:500;color:var(--ink-soft);margin-bottom:14px;max-width:calc(390px * var(--sc) + 20px);white-space:nowrap;overflow:hidden}
+.apill .mt{height:24px;padding:0 9px;border-radius:99px;background:var(--ring);color:#fff;font-size:11.5px;display:inline-flex;align-items:center;flex:none}
+.apill .tx{overflow:hidden;text-overflow:ellipsis}
+.pbox{width:calc(390px * var(--sc));height:calc(844px * var(--sc));position:relative}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--sc));transform-origin:0 0;border-radius:58px;background:#0c0c0c;padding:12px;box-shadow:0 30px 60px rgba(20,20,20,.22),0 0 0 2px #2c2c2c inset}
+.tcol.ring .phone{box-shadow:0 30px 60px rgba(20,20,20,.22),0 0 0 6px var(--ring)}
+.tlab{margin-top:16px;text-align:center;max-width:calc(390px * var(--sc) + 10px)}
+.tlab b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600}
+.tlab span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
+.finger{position:absolute;z-index:30;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(20,20,20,.35),0 6px 18px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:left .38s var(--ease),top .38s var(--ease),transform .12s,opacity .2s}
+.finger.on{opacity:1}.finger.press{transform:scale(.72)}
+
+/* ---- inside the phone: The Independent, as the app ships ---- */
+.scr{position:absolute;inset:12px;border-radius:46px;overflow:hidden;color-scheme:only light;
+  --i-ob1:#520415; --i-ob2:#74071E; --i-pink:#A0516A;
+  --i-bg:#000000; --i-sheet:#343434; --i-card:#0A0A0A; --i-ink:#FFFFFF; --i-ink2:rgba(255,255,255,.82); --i-mute:rgba(255,255,255,.55); --i-line:rgba(255,255,255,.12);
+  --i-trk:#454447; --i-trkon:#79787E; --i-x:#192F33; --i-cta:#71051B; --i-green:#2E9E3E; --i-red:#E21F26; --i-chip:#FFFFFF; --i-chipink:#222; --i-chipline:#5a5a5a; --i-app:#0B0B0B; --i-appcard:#1B1B1B;
+  background:var(--i-bg);color:var(--i-ink);font-family:var(--fp);display:flex;flex-direction:column}
+.phone.lt .scr{--i-bg:#1a1a1a; --i-sheet:#F4F4F4; --i-card:#FFFFFF; --i-ink:#141414; --i-ink2:rgba(20,20,20,.8); --i-mute:rgba(20,20,20,.55); --i-line:rgba(20,20,20,.1); --i-trk:#E2E2E4; --i-trkon:#FFFFFF; --i-app:#FFFFFF; --i-appcard:#F2F2F2}
+.ob{background:linear-gradient(180deg,var(--i-ob1) 0%,var(--i-ob2) 100%);color:#fff}
+.sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font-size:15px;font-weight:600;font-family:-apple-system,sans-serif;position:relative;z-index:6;color:var(--sbc,var(--i-ink))}
+.ob .sb,.sb.w{--sbc:#fff}
+.sb .isl{position:absolute;left:50%;top:11px;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.scr-top{flex:none;height:50px;display:flex;align-items:center;padding:0 16px;gap:12px;position:relative;z-index:5}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative;padding:0 20px 18px}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-body.colm{display:flex;flex-direction:column}
+.scr-foot{flex:none;padding:12px 26px 34px;position:relative;z-index:4}
+.i-next{display:flex;align-items:center;justify-content:center;width:100%;height:42px;border-radius:11px;border:1.6px solid #fff;color:#fff;font:400 17px/1 var(--fp);letter-spacing:.02em}
+.i-next[disabled]{opacity:.4;cursor:default}
+.i-h{font:700 30px/1.17 var(--fs);text-align:center;letter-spacing:-.01em}
+.slart{position:absolute;left:0;right:0;top:69px;height:363px;display:flex;justify-content:center;pointer-events:none}
+.slart img{height:100%;-webkit-mask:radial-gradient(ellipse 72% 78% at 50% 50%,#000 70%,transparent 100%);mask:radial-gradient(ellipse 72% 78% at 50% 50%,#000 70%,transparent 100%)}
+.toast{position:absolute;left:50%;bottom:130px;transform:translateX(-50%) translateY(10px);background:rgba(255,255,255,.96);color:#141414;font:600 13px/1.3 var(--f);padding:10px 15px;border-radius:999px;opacity:0;transition:all .25s;pointer-events:none;z-index:40;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.pulse{animation:pulse 1.6s ease-out 2;position:relative}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,103,.95)}100%{box-shadow:0 0 0 16px rgba(255,90,103,0)}}
+.fromad{display:inline-flex;gap:7px;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:600 12px/1 var(--fp)}
+
+/* ads, where the install starts */
+.fbv{position:absolute;inset:0;background:#F0F2F5;color:#050505;font-family:-apple-system,Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+.fbv .fbar{margin-top:50px;height:46px;display:flex;align-items:center;padding:0 14px;background:#fff;font:700 27px/1 -apple-system,Helvetica,sans-serif;color:#0866FF;letter-spacing:-.04em}
+.fbv .post{background:#fff;margin-top:8px}
+.fbv .ph{display:flex;gap:9px;align-items:center;padding:12px 12px 8px}
+.fbv .ph img{width:40px;height:40px;border-radius:50%}
+.fbv .ph b{display:block;font-size:15px}
+.fbv .ph small{display:block;font-size:12.5px;color:#65676B}
+.fbv .tx{font-size:14.5px;line-height:1.38;padding:0 12px 10px}
+.fbv .im{width:100%}
+.fbv .cta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#F0F2F5}
+.fbv .cta b{font-size:15px;line-height:1.25}
+.fbv .cta button{flex:none;height:36px;padding:0 12px;border-radius:6px;background:#E4E6EB;font:600 13.5px/1 -apple-system,sans-serif;color:#050505}
+.fbv .sk{height:120px;background:#fff;margin-top:8px}
+.itv{position:absolute;inset:0;background:#0B0B0B;color:#fff;font-family:-apple-system,Roboto,sans-serif;display:flex;flex-direction:column}
+.itv .adl{position:absolute;top:58px;left:14px;font-size:11px;font-weight:700;background:#E8B400;color:#000;padding:2px 6px;border-radius:3px;z-index:3}
+.itv .close{position:absolute;top:56px;right:14px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:15px;z-index:3}
+.itv video{width:100%;margin-top:110px;background:#000}
+.itv .card{margin:auto 16px 34px;background:#fff;color:#111;border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.itv .card img{width:66px;height:66px;border-radius:15px}
+.itv .card b{font-size:19px;margin-top:8px;font-weight:600}
+.itv .card small{font-size:13px;color:#666;margin-top:3px}
+.itv .card button{margin-top:12px;width:100%;height:44px;border-radius:999px;background:#0A84FF;color:#fff;font-weight:600;font-size:16px}
+
+/* welcome */
+.wel-logo{position:absolute;top:161px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px}
+.wel-logo img{width:30px;height:30px;border-radius:50%}
+.wel-logo i{display:block;width:166px;height:25px;background:#fff;-webkit-mask:url(img/wordmark-a.png?v=2) left center/contain no-repeat;mask:url(img/wordmark-a.png?v=2) left center/contain no-repeat}
+.wel-eagle{position:absolute;left:40px;top:206px;width:286px;height:270px;background:var(--i-pink);-webkit-mask:url(img/eagle-a.png?v=2) center/contain no-repeat;mask:url(img/eagle-a.png?v=2) center/contain no-repeat}
+.wel-h{position:absolute;left:24px;right:24px;top:505px}
+
+/* system dialog (tracking) */
+.sys{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif}
+.sys-in{width:316px;border-radius:30px;background:rgba(44,40,40,.97);color:#fff;padding:22px 16px 14px;text-align:left}
+.sys-in .ai{width:54px;height:54px;border-radius:13px;background:linear-gradient(135deg,#FFB547,#FF7A1A);display:grid;place-items:center;font-size:26px}
+.sys-in h5{font-size:17px;font-weight:600;line-height:1.3;margin-top:14px;padding:0 4px}
+.sys-in p{font-size:14px;line-height:1.4;opacity:.62;margin-top:8px;padding:0 4px}
+.sys-in button{display:block;width:100%;height:46px;border-radius:999px;background:rgba(120,120,128,.28);font-size:17px;font-weight:500;margin-top:10px}
+.sys-in button:first-of-type{margin-top:16px}
+.attline{position:absolute;left:28px;right:28px;bottom:150px;text-align:center;font:600 14px/1.4 var(--fp);color:rgba(255,255,255,.9);z-index:21}
+
+/* topics and writers, their My News chips */
+.pk-h{font:700 26px/1.2 var(--fs);text-align:center;margin-top:8px}
+.pk-s{font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.78);text-align:center;margin-top:8px}
+.mn{background:var(--i-chip);color:var(--i-chipink);border-radius:6px;padding:14px 14px 16px;margin-top:14px}
+.mn h4{font:600 19px/1.2 var(--fp);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 9px 0 12px;border-radius:999px;border:1.5px solid var(--i-chipline);font:600 13px/1 var(--fp);color:var(--i-chipink);letter-spacing:-.01em;transition:transform .12s}
+.chip:active{transform:scale(.95)}
+.chip i{width:17px;height:17px;border-radius:50%;border:1.6px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:13px;line-height:1}
+.chip.on{border-color:var(--i-red);color:var(--i-red)}
+.chip.on i{background:var(--i-red);border-color:var(--i-red);color:#fff;font-size:10px}
+
+/* loader */
+.ld{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px 40px}
+.ld .bird{width:150px;height:140px;background:var(--i-pink);-webkit-mask:url(img/eagle-a.png?v=2) center/contain no-repeat;mask:url(img/eagle-a.png?v=2) center/contain no-repeat;animation:bob 1.1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-3deg)}}
+.ld h3{font:700 25px/1.25 var(--fs);text-align:center;margin-top:22px}
+.ld-bar{width:100%;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:20px;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;background:#fff;border-radius:3px;transition:width .25s linear}
+.ld-list{width:100%;margin-top:20px;display:flex;flex-direction:column;gap:11px}
+.ld-list div{display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.35;color:rgba(255,255,255,.5);transition:color .3s}
+.ld-list div.ok{color:#fff}
+.ld-list .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center}
+.ld-list div.ok .ck{background:#fff;border-color:#fff}
+.ld-list .ck svg{width:12px;height:12px;stroke:#71051B;stroke-width:3.6;fill:none;opacity:0}
+.ld-list div.ok .ck svg{opacity:1}
+
+/* the app (My News, home) */
+.app{background:var(--i-app);color:var(--i-ink)}
+.hm-top{flex:none;height:56px;display:flex;align-items:center;justify-content:center;position:relative}
+.hm-top .lg{display:flex;align-items:center;gap:7px}
+.hm-top .lg img{width:26px;height:26px;border-radius:50%}
+.hm-top .lg i{display:block;width:150px;height:22px;background:var(--i-ink);-webkit-mask:url(img/wordmark-a.png?v=2) left center/contain no-repeat;mask:url(img/wordmark-a.png?v=2) left center/contain no-repeat}
+.hm-top .acc{position:absolute;right:16px;width:36px;height:36px;border-radius:50%;background:var(--i-appcard);display:grid;place-items:center}
+.hm-top .acc svg{width:20px;height:20px}
+.mn-h{font:700 26px/1.2 var(--fs);margin-top:6px}
+.mn-s{font-size:14px;color:var(--i-mute);margin-top:4px}
+.fol{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.fol .chip{--i-chipline:var(--i-red);color:var(--i-red);border-color:var(--i-red);height:28px}
+.fol .chip i{background:var(--i-red);color:#fff;border-color:var(--i-red);font-size:10px}
+.five{margin-top:16px;border-radius:10px;background:#71051B;color:#fff;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.five b{font:700 26px/1 var(--fs);width:34px;height:34px;border-radius:50%;border:1.6px solid #fff;display:grid;place-items:center;flex:none;font-size:20px}
+.five span{font:600 15px/1.3 var(--fs)}
+.tsec{margin-top:16px}
+.tsec h5{font:700 12px/1 var(--fp);letter-spacing:.08em;text-transform:uppercase;color:var(--i-red)}
+.tsec .sk{display:flex;gap:10px;margin-top:8px;align-items:center}
+.tsec .sk i{flex:none;width:74px;height:54px;border-radius:6px;background:var(--i-appcard)}
+.tsec .sk span{flex:1;display:flex;flex-direction:column;gap:6px}
+.tsec .sk u{display:block;height:9px;border-radius:5px;background:var(--i-appcard);text-decoration:none}
+.tip{margin-top:16px;border-radius:14px;background:var(--i-appcard);padding:12px 14px;font-size:14px;line-height:1.4;color:var(--i-ink2)}
+.cbtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:6px;background:var(--i-cta);color:#fff;font:700 16px/1 var(--fp);letter-spacing:.02em;text-transform:uppercase}
+.hchips{display:flex;gap:8px;padding:4px 14px 0;overflow:hidden}
+.hchips span{flex:none;height:34px;padding:0 14px;border-radius:999px;background:var(--i-appcard);font:700 14px/34px var(--fp);letter-spacing:.02em}
+.hchips span.on{background:#C8102E;color:#fff}
+.edp{display:flex;align-items:center;gap:8px;font:600 20px/1 var(--fs);margin-top:16px}
+.edp svg{width:24px;height:24px;color:#E21F26}
+.edc{margin-top:10px;border-radius:8px;background:#3a0510;color:#fff;padding:12px;display:flex;gap:10px;font:600 15px/1.3 var(--fs)}
+.edc b{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;font-size:17px}
+.hero2{margin-top:12px;border-radius:8px;overflow:hidden}
+.hero2 img{width:100%;height:170px;object-fit:cover;object-position:50% 46%}
+.hero2 div{background:#71051B;color:#fff;padding:10px 12px;font:600 17px/1.25 var(--fs)}
+.hero2 small{display:block;font:700 11px/1 var(--fp);letter-spacing:.06em;margin-bottom:6px}
+.tabbar{flex:none;margin:0 14px 24px;height:62px;border-radius:999px;background:var(--i-appcard);display:flex;align-items:center;justify-content:space-around;font-size:11px;color:var(--i-ink2)}
+.tabbar div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar div.on{color:#E21F26}
+.tabbar svg{width:22px;height:22px}
+
+/* membership sheet */
+.sheet{flex:1;min-height:0;margin-top:4px;background:var(--i-sheet);border-radius:26px 26px 0 0;display:flex;flex-direction:column;position:relative}
+.grab{position:absolute;top:7px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(255,255,255,.3)}
+.phone.lt .grab{background:rgba(0,0,0,.18)}
+.sheet .scr-top{height:64px;padding:0 14px}
+.xbtn{width:46px;height:46px;border-radius:50%;background:var(--i-x);display:grid;place-items:center;color:#fff}
+.xbtn svg{width:22px;height:22px}
+.pw-eb{text-align:center;font:700 12.5px/1.2 var(--fp);letter-spacing:.1em;text-transform:uppercase;color:#FF8A95;margin-top:2px}
+.phone.lt .pw-eb{color:#B0101F}
+.pw-h{text-align:center;font:700 31px/1.12 var(--fs);margin-top:8px;letter-spacing:-.01em}
+.pw-sub{text-align:center;font-size:15px;line-height:1.4;color:var(--i-ink2);margin-top:10px}
+.pw-chip{display:flex;justify-content:center;margin-top:12px}
+.pw-chip span{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 13px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;font-weight:600;color:var(--i-ink2);text-align:center;line-height:1.3}
+.phone.lt .pw-chip span{background:rgba(0,0,0,.06)}
+.pw-chip b{color:#FF5A67}
+.phone.lt .pw-chip b{color:#C8102E}
+.tier{display:flex;background:var(--i-trk);border-radius:999px;padding:3px;margin-top:16px;position:relative}
+.tier button{flex:1;height:38px;border-radius:999px;font:500 14.5px/1 -apple-system,var(--fp);letter-spacing:.04em;text-transform:uppercase;color:var(--i-ink);position:relative}
+.tier button.on{background:var(--i-trkon)}
+.phone.lt .tier button.on{box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tier .mp{position:absolute;top:-9px;right:8px;background:#C8102E;color:#fff;font:700 9.5px/1 var(--fp);letter-spacing:.06em;padding:4px 7px;border-radius:999px}
+.plans{margin-top:14px}
+.plan{position:relative;display:block;width:100%;text-align:left;background:var(--i-card);color:var(--i-ink);border-radius:18px;padding:14px 50px 14px 20px;margin-bottom:12px;border:2px solid transparent;font-family:var(--fp)}
+.plan.on{border-color:var(--i-ink)}
+.plan .nm{font-size:15px;color:var(--i-ink2)}
+.plan b{display:block;font-size:19px;font-weight:700;margin-top:4px}
+.plan small{display:block;font-size:13.5px;color:var(--i-ink2);margin-top:3px}
+.plan .rd{position:absolute;right:16px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--i-ink);display:grid;place-items:center}
+.plan .rd svg{width:15px;height:15px;stroke:var(--i-ink);stroke-width:3;fill:none;opacity:0}
+.plan.on .rd svg{opacity:1}
+.plan .tg{position:absolute;top:-10px;right:18px;background:#C8102E;color:#fff;font:700 10.5px/1 var(--fp);letter-spacing:.05em;padding:5px 9px;border-radius:999px}
+.proof{margin-top:4px;border-radius:14px;background:rgba(255,255,255,.06);padding:12px 14px}
+.phone.lt .proof{background:#fff}
+.proof .st{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--i-ink2)}
+.proof .st i{font-style:normal;color:#F5B300;letter-spacing:1px;font-size:15px}
+.proof p{font:600 15px/1.35 var(--fs);margin-top:6px}
+.proof small{display:block;font-size:12px;color:var(--i-mute);margin-top:3px}
+.wyg{font:700 19px/1 var(--fp);margin:18px 0 10px 4px}
+.bl{background:var(--i-card);border-radius:14px;padding:12px 16px}
+.bl div{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:600;line-height:1.3;padding:5px 0}
+.bl div.no{color:var(--i-mute)}
+.bl svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bl .y svg{stroke:var(--i-green)}
+.bl .no svg{stroke:var(--i-mute);stroke-width:2.4}
+.bl div.lead{color:var(--i-ink)}
+.legal{font-size:12px;line-height:1.5;color:var(--i-ink2);margin-top:16px}
+.legal a{color:#3D8BFF;text-decoration:none}
+.sheet .scr-foot{background:var(--i-sheet);padding:10px 16px 18px;text-align:center}
+.sheet .scr-foot.sep{box-shadow:0 -1px 0 var(--i-line)}
+.fprice{font-size:12.5px;color:var(--i-ink2);margin-top:8px}
+.fcan{font-size:15px;margin-top:6px}
+.flog{font-size:13.5px;margin-top:6px;color:var(--i-ink)}
+.flog u{text-underline-offset:2px}
+.cap-today{margin:16px 0 4px;border:1.5px dashed var(--i-mute);border-radius:14px;padding:12px;text-align:center;font-size:12.5px;color:var(--i-ink2);line-height:1.5;font-family:var(--f)}
+
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:56px}
+@media(max-width:800px){.ideas{grid-template-columns:1fr}}
+.idea{background:var(--cream);border-radius:16px;padding:22px 24px;cursor:pointer;transition:background .15s}
+.idea:hover{background:var(--cream2)}
+.idea:last-child{grid-column:1/-1}
+.idea .n{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lift);font-weight:600}
+.idea h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-top:4px;line-height:1.3;color:var(--ink)}
+.idea p{font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.idea .kept{font-size:13px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.qr{position:relative;overflow:hidden;display:flex;gap:26px;align-items:center;color:#fff;border-radius:20px;padding:30px 32px;margin-top:40px;flex-wrap:wrap}
+.qr .qe{position:absolute;right:-30px;top:-40px;width:340px;height:320px;background:rgba(255,255,255,.1);-webkit-mask:url(img/eagle-a.png?v=2) center/contain no-repeat;mask:url(img/eagle-a.png?v=2) center/contain no-repeat}
+.qr>*{position:relative;z-index:2}
+.qr img.code{width:135px;height:135px;background:#fff;border-radius:12px;image-rendering:pixelated}
+.qr h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.qr p{font-size:15px;color:rgba(255,255,255,.82);margin-top:4px;max-width:520px}
+.qr .demo{margin-left:auto;background:#fff;color:var(--ink);height:48px;padding:0 24px;font-size:16px}
+@media(max-width:1080px){.qr img.code{display:none}}
+@media(max-width:700px){.qr .demo{margin-left:0}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <span class="logo" role="img" aria-label="The Independent"></span>
+  <span class="sep"></span><span class="lbl">Growth audit · by Adapty</span>
+  <div class="tabs"><button data-v="over" class="on">Overview</button><button data-v="pw">Prototype</button></div>
+  <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+</div></nav>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+  <header class="hero hero-frame maroon">
+    <div class="hero-eagle" aria-hidden="true"></div>
+    <div class="ticker" id="ticker" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">Growth audit · November 2026 · Prepared by Adapty</div>
+        <h1>Seven screens tell every reader what’s inside. <em class="g">None asks what they read.</em></h1>
+        <p class="lead">A new install taps NEXT seven times, from “Independent Thinkers Welcome” to “Play daily puzzles”. One of those screens says “Personalise your feed with topics and writers you follow”, as a picture. Then “Become a member” opens on Standard Monthly for everyone. Here is a first launch that asks, and a membership screen that answers, in your design, at your prices.</p>
+        <div class="cta-row">
+          <button class="btn-w" data-open="pw">Open the three flows</button>
+          <button class="btn-o" data-walk>▶ Watch the 30-second walkthrough</button>
+        </div>
+        <p class="byline">Built from your live iOS flow, your App Store listing, your membership page and the ten ads Atlas sees you running on Meta and Google.</p>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="img/shot-welcome.jpg" style="left:0;top:70px;transform:rotate(-8deg)" alt="">
+        <img src="img/shot-interests.jpg" style="left:29%;top:16px;transform:rotate(-1deg);z-index:2" alt="">
+        <img src="img/shot-paywall.jpg" style="left:58%;top:80px;transform:rotate(7deg)" alt="">
+        <img class="j" src="img/icon.png" alt="">
+      </div>
+    </div>
+  </header>
+
+  <div class="stats"><div class="wrap">
+    <div class="stat"><b><i>★</i> 4.5</b><span>from 9K ratings on the UK App Store</span></div>
+    <div class="stat"><b>£1</b><span>for 6 months: the offer your Meta and Google ads lead with</span></div>
+    <div class="stat"><b>7</b><span>screens with NEXT before the home feed</span></div>
+    <div class="stat"><b>0</b><span>questions asked before “Become a member”</span></div>
+  </div></div>
+
+  <section class="sec"><div class="wrap about">
+    <div>
+      <div class="kick">What this is</div>
+      <h2 class="sec-h">We installed The Independent, walked the first launch, then rebuilt <b>the screens between NEXT and Become a member</b>.</h2>
+      <p class="sec-p">Adapty powers subscriptions for 30,000+ apps, so we see what moves purchases across the market. Nearly 500 apps build their paywalls and onboarding in Adapty Flow Builder, and millions of dollars in subscription revenue pass through it every month. For The Independent we looked for the gap between what your ads promise, what your app could know about a new reader, and what it shows them.</p>
+      <div class="flowp">
+        <div class="k2">Your first launch today</div>
+        <div><i>1</i><span>“Independent Thinkers Welcome”, the eagle and NEXT. <b>Good, kept.</b></span></div>
+        <div><i>2</i><span>Six tour screens, one feature each. <b>Kept, and “Personalise your feed” becomes the real picker.</b></span></div>
+        <div><i>3</i><span>The tracking prompt, over the home feed. <b>Kept, and moved up to right after welcome.</b></span></div>
+        <div><i>4</i><span>“Become a member”: Standard Monthly ticked, 17 rows, 7 of them crossed out.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="note"><h4><i>1</i>Your design, not ours</h4><p>Your maroon gradient and the eagle, your serif headlines, the outlined NEXT, the teal close circle, the Standard / All Access switch, the black plan cards and the maroon BECOME A MEMBER NOW. The topic chips are the ones from your My News screen, ⊕ and red ✓. Only the order changes.</p></div>
+      <div class="note"><h4><i>2</i>Your prices, as published</h4><p>1,00 € for 6 months, then 12,00 € a month or 99,00 € a year for Standard, 17,00 € or 149,99 € for All Access, on the euro storefront we recorded. Twelve months of Standard at 12,00 € is 144,00 €, so Annual saves 45,00 €. No invented discount, no timer.</p></div>
+      <div class="note"><h4><i>3</i>You may have tested some of this</h4><p>We cannot see your experiment history. Tell us what you already ran and we will go deeper on the rest.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="ads" style="padding-top:0"><div class="wrap">
+    <div class="kick">Your ads, from Atlas</div>
+    <h2 class="sec-h">Ten ads, three reasons to join. <b>Every install lands on the same seven screens.</b></h2>
+    <p class="sec-p">Atlas sees five creatives on Meta and five on Google (AdMob and YouTube), live since 24 September, split about 52 / 48. They sell three different reasons to join, most of them with 6 months for £1. Today each of those readers meets the same tour and the same Standard Monthly.</p>
+
+    <div class="lib">
+      <div>
+        <div class="vid fb" style="--c:#1877F2"><span class="tag">META · 5 CREATIVES</span><img src="img/mad-5.jpg" alt=""><img src="img/mad-1.jpg" alt=""><img src="img/mad-3.jpg" alt=""></div>
+      </div>
+      <div class="adb">
+        <div class="hook">“Step outside the algorithm for just £1.”</div>
+        <div class="meta">Meta · since 24 September 2026 · five image cards · about half of what Atlas sees</div>
+        <dl>
+          <dt>In the ad</dt><dd>“Download the app and get 6 months of Independent Membership.” Cards show Follow your interests, breaking news notifications and podcasts. Button: “Become A Member, Unlock Premium”.</dd>
+          <dt>The promise</dt><dd>A feed you choose yourself, for £1.</dd>
+          <dt>Today it lands on</dt><dd>Seven NEXT screens with nothing to choose, then Standard Monthly.</dd>
+          <dt>In the rebuild</dt><dd>Your topic and writer chips are a real step. Become a member names what they picked.</dd>
+        </dl>
+        <div class="go"><button data-adgo="0">Open its flow</button></div>
+      </div>
+    </div>
+
+    <div class="lib">
+      <div>
+        <div class="vid" style="--c:#C8102E"><video src="img/ad-perks.mp4" autoplay muted loop playsinline poster="img/perk-1.jpg"></video><span class="tag">GOOGLE · VIDEO</span></div>
+        <div class="strip"><img src="img/perk-1.jpg" alt=""><img src="img/perk-2.jpg" alt=""><img src="img/perk-3.jpg" alt=""><img src="img/perk-4.jpg" alt=""></div>
+      </div>
+      <div class="adb">
+        <div class="hook">“Enjoy 6 months for £1.”</div>
+        <div class="meta">Google (AdMob) · since 24 September 2026 · 15 seconds · Independent Membership</div>
+        <dl>
+          <dt>In the ad</dt><dd>“Bonus podcast episodes”, “Ask Me Anything videos series”, “Converse with other members across the web”, “The digital edition bringing you the day’s top stories”.</dd>
+          <dt>The promise</dt><dd>The perks of membership, for £1.</dd>
+          <dt>Today it lands on</dt><dd>Standard Access, where bonus episodes, Ask Me Anything and the Daily Edition each carry a ✕.</dd>
+          <dt>In the rebuild</dt><dd>It opens on All Access, tagged Most popular as on your membership page, and those rows lead.</dd>
+        </dl>
+        <div class="go"><button data-adgo="1">Open its flow</button></div>
+      </div>
+    </div>
+
+    <div class="lib">
+      <div>
+        <div class="vid" style="--c:#E8B400"><video src="img/ad-puzzles.mp4#t=4" autoplay muted loop playsinline poster="img/puz-2.jpg"></video><span class="tag">GOOGLE · VIDEO</span></div>
+      </div>
+      <div class="adb">
+        <div class="hook">“Play daily puzzles, from crossword to Sudoku.”</div>
+        <div class="meta">Google (AdMob) · since 28 September 2026 · ends on “Independent Membership From £1”</div>
+        <dl>
+          <dt>In the ad</dt><dd>Your puzzles screen, your Cryptic Crossword, Codeword, Sudoku Advance and Word Scrambler tiles, then “Join As An Independent Member”.</dd>
+          <dt>The promise</dt><dd>A daily puzzle habit.</dd>
+          <dt>Today it lands on</dt><dd>Puzzles is the sixth of six tour screens, and “Daily puzzles” is the fourth row on the membership list.</dd>
+          <dt>In the rebuild</dt><dd>The tour opens on puzzles, and Become a member leads with Daily puzzles.</dd>
+        </dl>
+        <div class="go"><button data-adgo="2">Open its flow</button></div>
+      </div>
+    </div>
+    <p class="lib-foot">Adapty can pick the flow at first open from the campaign the install came from, through the attribution you already run. When you add an ad, it gets its own first screens the same day, with no app release.</p>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">The five ideas</div>
+    <h2 class="sec-h">Ranked by what we would <b>test first</b>.</h2>
+    <p class="sec-p">Tap any of them to open that screen on all three phones.</p>
+    <div class="list" id="list"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Potential outcome</div>
+    <h2 class="sec-h">Five ideas, <b>one first launch per reader</b>.</h2>
+    <div class="outc">
+      <div class="osh maroon">
+        <img src="img/sl-interests.jpg" alt="">
+        <div class="k">Run together</div>
+        <h3>Every reader meets membership in the words of what they chose</h3>
+        <div class="nums"><div><b>+20%</b><span>purchases</span></div><div><b>+10%</b><span>ARPU</span></div></div>
+        <p class="cap">A planning figure inside the ranges above, not their sum. Each change runs as its own A/B test against today’s flow, judged on revenue per install.</p>
+      </div>
+      <div class="dos">
+        <div class="do"><div class="k">Do this week</div><h4>Make “Personalise your feed” the picker</h4><p>Your My News chips, on the tour screen that already promises them. Built in Flow Builder, live without an app release.</p></div>
+        <div class="do"><div class="k">Then</div><h4>One membership screen, the picks as the variable</h4><p>The headline, the first three rows and the tier it opens on follow the reader’s topics and the ad they came from.</p></div>
+        <div class="do"><div class="k">And measure</div><h4>Judge each ad on revenue, not installs</h4><p>Adapty reports purchases, the Standard / All Access split and revenue per install for each campaign, so spend follows the ad that pays.</p></div>
+      </div>
+    </div>
+    <div class="endcta"><button class="btn-k" data-open="pw">Open the prototype</button><a class="btn-l" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
+    <p class="foot">Impact ranges are Adapty’s expected effect from teardowns and A/B tests across subscription apps, not measured lift for The Independent. Screens, copy, prices and the membership list come from The Independent iOS app as recorded in November 2026 (euro storefront: 1,00 € for 6 months, then 12,00 € / 99,00 € Standard, 17,00 € / 149,99 € All Access). The 4.5 rating from 9K ratings comes from the UK App Store listing (November 2026). “Most popular” on All Access and the member quote “A trustworthy and reliable source” (Mike, Independent Member) come from independent.co.uk/subscribe. Topics and writers on the chips are the ones on your My News screen, your ads and your membership page. The ads, their dates and the 52 / 48 split are as seen by Atlas (AppMagic ad intelligence). Savings: 12 × 12,00 € = 144,00 €, less 99,00 € = 45,00 €; 12 × 17,00 € = 204,00 €, less 149,99 € = 54,01 €.</p>
+  </div></section>
+</div>
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-pw">
+  <div class="wrap pwv">
+    <div class="kick">Prototype · one first launch per ad</div>
+    <h1>Three new readers. <b>Three reasons to join.</b></h1>
+    <p class="sub">One install from each of your ad groups: Meta’s £1 feed, Google’s membership perks and Google’s puzzles. Same screens, same prices. Tap the steps, or tap inside any phone: follow a topic, allow tracking, pick a plan, close it.</p>
+    <div class="tools">
+      <div class="seg" id="theme"><button data-th="dark" class="on">Dark</button><button data-th="light">Light</button></div>
+      <button class="wt" id="wt" data-walk>▶ 30-second walkthrough</button>
+    </div>
+    <div class="steps" id="steps">
+      <button data-st="today" class="td">Today</button><button data-st="arrive">1 · Ad</button><button data-st="welcome">2 · Welcome</button><button data-st="att">3 · Tracking</button><button data-st="tour">4 · Tour</button><button data-st="pick">5 · Topics</button><button data-st="load">6 · Loader</button><button data-st="feed">7 · My News</button><button data-st="pw" class="on">8 · Membership</button>
+    </div>
+    <p class="stcap" id="stcap"></p>
+    <div class="dcap" id="dcap"><div class="dcap-in"><span id="dtx"></span><div class="pr"><i id="dpr"></i></div></div></div>
+    <div class="trio" id="trio"></div>
+    <div class="ideas" id="ideas"></div>
+    <div class="qr maroon">
+      <i class="qe"></i>
+      <img class="code" src="img/qr.svg" alt="QR code to this prototype">
+      <div><h3>Try it on your phone</h3><p>Scan to open the three flows in your hand. Every screen is buildable in Adapty Flow Builder and testable against today’s.</p></div>
+      <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+</div>
+
+<script>
+var $=function(s,r){ return (r||document).querySelector(s); }, $$=function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
+function SV(d,w){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; }
+var CHK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var YES='<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg>', NO='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+/* the app and the recording are English; strings go through L() so a translation is one switch */
+var G={ lang:'en', theme:'dark', step:'pw' };
+function L(en,xx){ return G.lang!=='en'&&xx?xx:en; }
+
+/* topics and writers, as on the My News screen, the ads and the membership page */
+var TOP=['Brexit','Business','Climate News','Crime - UK','Crime - US','Culture - Art','Culture - Books','Culture - Film','Culture - Music','Culture - TV & Radio','Editorials','Beauty'];
+var WRI=['Alan Rusbridger','Bel Trew','Clarisse Loughrey','John Rentoul','Jon Sopel','Miguel Delaney'];
+function isW(k){ return WRI.indexOf(k)>-1; }
+
+/* the membership list, in the app's order. a = in Standard */
+var BEN={
+ excl:['Exclusive content',1], news:['Members-only newsletters',1], feed:['Customisable newsfeed',1], puz:['Daily puzzles',1], pod:['Podcasts and videos',1], narr:['Narrated articles',1], com:['Commenting',1], ev:['Access to members-only events',1], rew:['Rewards and competitions',1], gift:['Article gifting - COMING SOON',1],
+ adf:['Ad-free',0], ama:['Ask Me Anything - with our writers',0], de:['The Daily Edition newspaper',0], bonus:['Bonus podcast episodes and videos',0], md:['Miguel Delaney: Inside Football newsletter',0], logins:['Additional logins for family and friends - COMING SOON',0], partner:['Partner benefits - COMING SOON',0]
+};
+var BORD=['excl','news','feed','puz','pod','narr','com','ev','rew','gift','adf','ama','de','bonus','md','logins','partner'];
+var PRICE={ s:{m:'12,00 €',y:'99,00 €',save:'45 €'}, a:{m:'17,00 €',y:'149,99 €',save:'54 €'} };
+
+/* the three phones: one per ad group */
+var PH=[
+ { id:'meta', src:'meta', ring:'#1877F2', picks:['Climate News','Business','Bel Trew'], tier:'s', mt:'Meta ad', eb:'6 months for 1,00 €', lead:['feed','excl','news'], order:['headlines','notify','comments','podcasts','puzzles'], lab:['From your Meta ad','“Step outside the algorithm for just £1.” They choose their topics, and Become a member names them.'] },
+ { id:'perks', src:'perks', ring:'#C8102E', picks:['Brexit','Editorials','John Rentoul','Miguel Delaney'], tier:'a', mt:'Google video', eb:'All Access · everything in the ad', lead:['ama','bonus','de'], order:['podcasts','comments','headlines','notify','puzzles'], lab:['From your membership-perks video','The ad sells Ask Me Anything and bonus episodes, so membership opens on All Access with those rows first.'] },
+ { id:'puz', src:'puz', ring:'#E8B400', picks:['Culture - Books','Culture - Film','Clarisse Loughrey'], tier:'s', mt:'Google video', eb:'Daily puzzles included', lead:['puz','feed','pod'], order:['puzzles','headlines','notify','comments','podcasts'], lab:['From your puzzles ad','The tour opens on puzzles, and Become a member leads with Daily puzzles.'] }
+];
+
+/* their six tour screens, minus “Personalise your feed”, which becomes the real step */
+var SL={
+ headlines:{img:'sl-headlines',h:'Go behind the headlines with deeper analysis and insight'},
+ notify:{img:'sl-notify',h:'Stay up to date with breaking news notifications'},
+ comments:{img:'sl-comments',h:'Join the conversation: read, share and respond to comments'},
+ podcasts:{img:'sl-podcasts',h:'Tune in to unmissable podcasts & videos every day'},
+ puzzles:{img:'sl-puzzles',h:'Play daily puzzles, from crosswords to sudokus'}
+};
+
+var IDEAS=[
+ { t:'Turn “Personalise your feed” into the real picker', p:'Today the fourth tour screen is a picture of your Topics and Writers chips, and NEXT moves on. Here it is your picker, with your ⊕ chips, and the loader and My News read the picks back before membership is asked.', o:'CR +8–20%', u:'to purchase, when the picks are used downstream', st:'pick', hl:'pick', kept:'Kept: your chips and red ✓, your maroon, your serif, the outlined NEXT.' },
+ { t:'Name their topics on Become a member', p:'Today everyone reads “Become a member”. Here the reader who followed Climate News, Business and Bel Trew reads “Go behind the headlines on Climate News and Business”, with their picks in a line under it.', o:'CR +15–20%', u:'to purchase', st:'pw', hl:'head', kept:'Kept: your sheet, your serif headline, your intro line.' },
+ { t:'Open on the tier the ad sold', p:'Your Google video sells bonus podcast episodes, Ask Me Anything and the digital edition, and your membership page tags All Access “Most popular”. The app opens on Standard, where those rows carry a ✕. Installs from that ad land on All Access, and those rows lead.', o:'ARPU +5–10%', u:'and CR +5–12%', st:'pw', hl:'tier', kept:'Kept: your Standard / All Access switch and all four prices.' },
+ { t:'Tick Annual and show the 45 € it saves', p:'Today Monthly is ticked and Annual says only “99,00 € every year thereafter”. Twelve months at 12,00 € is 144,00 €, so Annual goes first, ticked, tagged “Save 45 € a year”. On All Access it saves 54,01 €.', o:'ARPU +10–15%', u:'from more annual plans', st:'pw', hl:'plans', kept:'Kept: “Try 1,00 € for 6 months” on every plan, your cards and radio ticks.' },
+ { t:'Put your 4.5 stars next to the plans', p:'Today the sheet carries no rating and no reader’s voice. Your 4.5 from 9K App Store ratings and a member’s line from your own membership page, “A trustworthy and reliable source”, sit right under the plans.', o:'CR +10–15%', u:'to purchase', st:'pw', hl:'proof', kept:'Kept: your list of what you get, your legal text, Cancel anytime.' }
+];
+
+var TCAP={
+ today:'<b>Today:</b> Become a member as recorded, after seven tour screens and the tracking prompt. It opens on Standard Monthly.',
+ arrive:'<b>Step 1.</b> One install from each ad group. Tap the install button.',
+ welcome:'<b>Step 2.</b> “Independent Thinkers Welcome”, untouched.',
+ att:'<b>Step 3.</b> Your tracking prompt moves up from the home feed to right after welcome, so every install can be tied to the ad that bought it.',
+ tour:'<b>Step 4.</b> Your tour screens, unchanged, in the order of the ad: the puzzles install sees puzzles first.',
+ pick:'<b>Step 5. Proposed:</b> “Personalise your feed” is the picker now, your My News chips. Change them and watch the next screens follow.',
+ load:'<b>Step 6. Proposed:</b> the wait names what it is doing with each pick.',
+ feed:'<b>Step 7. Proposed:</b> My News, already following what they picked, before membership.',
+ pw:'<b>Step 8. Proposed:</b> Become a member names their topics, opens on the tier their ad sold, ticks Annual. Scroll, switch tier, tap ✕: it closes straight into the app.'
+};
+
+var COL=PH.map(function(){ return {}; });
+function initCol(i){ var c=COL[i]; c.picks=PH[i].picks.slice(); c.plan='y'; c.tier=PH[i].tier; c.ld=0; c.si=0; return c; }
+PH.forEach(function(p,i){ initCol(i); });
+
+function sb(w){ return '<div class="sb'+(w?' w':'')+'"><span>9:41</span><i class="isl"></i><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>'; }
+function topics(i){ var t=COL[i].picks.filter(function(k){ return !isW(k); }); return t.length?t:['Climate News']; }
+function writers(i){ return COL[i].picks.filter(isW); }
+function short(k){ return k.replace('Culture - ',''); }
+function andJoin(a){ return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
+function headline(i){ var t=topics(i).slice(0,2).map(short); return 'Go behind the headlines on '+andJoin(t); }
+
+/* the ad each install came from */
+function scrAd(i){
+  var p=PH[i];
+  if(p.src==='meta') return '<div class="fbv"><div class="fbar">facebook</div><div class="post"><div class="ph"><img src="img/icon.png" alt=""><div><b>The Independent</b><small>Sponsored · 🌐</small></div></div>'+
+    '<p class="tx">Step outside the algorithm for just £1. Download the app and get 6 months of Independent Membership.</p><img class="im" src="img/mad-5.jpg" alt="">'+
+    '<div class="cta"><b>Become A Member, Unlock Premium</b><button data-act="install">INSTALL NOW</button></div></div><div class="sk"></div></div>'+sb();
+  var v=p.src==='perks'?'ad-perks':'ad-puzzles', po=p.src==='perks'?'perk-1':'puz-2';
+  return '<div class="itv"><span class="adl">Ad</span><button class="close" data-act="install">✕</button><video src="img/'+v+'.mp4'+(p.src==='puz'?'#t=4':'')+'" autoplay muted loop playsinline poster="img/'+po+'.jpg"></video>'+
+    '<div class="card"><img src="img/icon.png" alt=""><b>The Independent</b><small>4.5 ★ · Free · App Store</small><button data-act="install">Install</button></div></div>'+sb(1);
+}
+function fromAd(i){ var p=PH[i]; return '<span class="fromad">▶ '+(p.src==='meta'?'From your Meta ad · £1 for 6 months':p.src==='perks'?'From your membership video':'From your puzzles ad')+'</span>'; }
+function welcomeInner(i){
+  return sb(1)+'<div style="position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center">'+fromAd(i)+'</div>'+
+   '<div class="wel-logo"><img src="img/roundel.png" alt=""><i></i></div><i class="wel-eagle"></i><h2 class="i-h wel-h">Independent<br>Thinkers Welcome</h2>'+
+   '<div style="flex:1"></div><div class="scr-foot"><button class="i-next" data-act="wnext">NEXT</button></div>';
+}
+function scrWelcome(i){ return welcomeInner(i); }
+function scrAtt(i){
+  return welcomeInner(i)+'<div class="sys"><div class="sys-in"><div class="ai">✋</div><h5>Allow “Independent” to track your activity across other companies’ apps and websites?</h5><p>This is used to serve relevant adverts and measure app performance</p><button data-act="attno">Ask App Not to Track</button><button data-act="attok">Allow</button></div></div>';
+}
+function scrTour(i){
+  var c=COL[i], o=PH[i].order, s=SL[o[c.si]];
+  return sb(1)+'<div class="slart"><img src="img/'+s.img+'.jpg" alt=""></div><h2 class="i-h" style="position:absolute;left:22px;right:22px;top:487px">'+s.h+'</h2>'+
+   '<div style="flex:1"></div><div class="scr-foot"><button class="i-next" data-act="tnext">NEXT</button></div>';
+}
+function chip(k,on){ return '<button class="chip'+(on?' on':'')+'" data-act="g" data-g="'+k+'">'+k+'<i>'+(on?'✓':'+')+'</i></button>'; }
+function scrPick(i){
+  var c=COL[i];
+  return sb(1)+'<div class="scr-body" data-hl="pick" style="padding-top:6px"><h2 class="pk-h">Personalise your feed with topics and writers you follow</h2><p class="pk-s">Pick a few. They build your My News, and you can change them any time.</p>'+
+   '<div class="mn"><h4>Topics</h4><div class="chips">'+TOP.map(function(k){ return chip(k,c.picks.indexOf(k)>-1); }).join('')+'</div></div>'+
+   '<div class="mn"><h4>Writers</h4><div class="chips">'+WRI.map(function(k){ return chip(k,c.picks.indexOf(k)>-1); }).join('')+'</div></div></div>'+
+   '<div class="scr-foot" style="padding-top:10px"><button class="i-next" data-act="pnext"'+(c.picks.length?'':' disabled')+'>NEXT</button></div>';
+}
+function loadLines(i){
+  var t=topics(i), w=writers(i), out=[];
+  t.slice(0,2).forEach(function(k){ out.push('Following <b>'+k+'</b>'); });
+  if(w.length) out.push('Adding the columns of <b>'+w[0]+'</b>');
+  out.push(PH[i].src==='puz'?'Saving today’s <b>Cryptic Crossword</b> and <b>Sudoku</b>':'Lining up <b>5 things you need to know today</b>');
+  return out;
+}
+function scrLoad(i){
+  var c=COL[i], ln=loadLines(i), n=c.ld||0;
+  return sb(1)+'<div class="scr-body colm" style="padding-bottom:0"><div class="ld" data-hl="ld"><i class="bird"></i><h3>Building your My News</h3>'+
+   '<div class="ld-bar"><i style="width:'+Math.round(100*n/ln.length)+'%"></i></div><div class="ld-list">'+ln.map(function(t,k){ return '<div'+(k<n?' class="ok"':'')+'><span class="ck">'+CHK+'</span><span>'+t+'</span></div>'; }).join('')+'</div></div></div>';
+}
+function hmTop(){ return '<div class="hm-top"><span class="lg"><img src="img/roundel.png" alt=""><i></i></span><span class="acc">'+SV('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')+'</span></div>'; }
+function scrFeed(i){
+  var c=COL[i];
+  return sb()+hmTop()+'<div class="scr-body" data-hl="feed"><h2 class="mn-h">Your My News is ready</h2><p class="mn-s">Following what you picked. Edit it any time from My News.</p>'+
+   '<div class="fol">'+c.picks.map(function(k){ return '<span class="chip on">'+k+'<i>✓</i></span>'; }).join('')+'</div>'+
+   '<div class="five"><b>5</b><span>things you need to know today</span></div>'+
+   topics(i).slice(0,2).map(function(k){ return '<div class="tsec"><h5>'+k+'</h5><div class="sk"><i></i><span><u style="width:92%"></u><u style="width:70%"></u></span></div><div class="sk"><i></i><span><u style="width:84%"></u><u style="width:56%"></u></span></div></div>'; }).join('')+
+   (writers(i).length?'<div class="tsec"><h5>'+writers(i)[0]+'</h5><div class="sk"><i></i><span><u style="width:88%"></u><u style="width:62%"></u></span></div></div>':'')+'</div>'+
+   '<div class="scr-foot" style="padding:12px 20px 30px"><button class="cbtn" data-act="fnext" style="text-transform:none;font-size:16.5px">Read My News</button></div>';
+}
+function benRows(keys,tier){
+  return keys.map(function(k){ var b=BEN[k], y=tier==='a'||b[1]; return '<div class="'+(y?'y':'no')+'">'+(y?YES:NO)+'<span>'+b[0]+'</span></div>'; }).join('');
+}
+function legal(){ return '<div class="legal">An active subscription is required to access content within the app. You are about to purchase an auto-renewable subscription directly from the App Store. Payment will be charged to your App Store Account at confirmation of purchase. This subscription will automatically renew unless auto-renew is turned off at least 24-hours before the end of the current period, your account will be charged for renewal within 24-hours prior to the end of the current period.<br><br>You can manage your subscriptions through your Account Settings after purchase.<br><br>Click <a>here</a> to read our full terms and conditions.</div>'; }
+function planCard(tier,per,on,tag){
+  var nm=(tier==='a'?'All Access':'Standard Access')+(per==='y'?' Annual':' Monthly'), pr=PRICE[tier][per];
+  return '<button class="plan'+(on?' on':'')+'" data-act="plan" data-p="'+per+'">'+(tag?'<span class="tg">'+tag+'</span>':'')+'<span class="nm">'+nm+'</span><b>Try 1,00 € for 6 months</b><small>'+pr+(per==='y'?' every year thereafter':' every month thereafter')+'</small><span class="rd">'+CHK+'</span></button>';
+}
+function scrPW(i){
+  var c=COL[i], p=PH[i], t=c.tier, y=c.plan==='y', pr=PRICE[t];
+  var rest=BORD.filter(function(k){ return p.lead.indexOf(k)<0; });
+  var leadRows=p.lead.map(function(k){ var b=BEN[k], ok=t==='a'||b[1]; return '<div class="'+(ok?'y lead':'no')+'">'+(ok?YES:NO)+'<span>'+b[0]+'</span></div>'; }).join('');
+  return sb(1)+'<div class="sheet"><i class="grab"></i><div class="scr-top"><button class="xbtn" data-act="x" aria-label="Close">'+SV('<path d="M5 5l14 14M19 5 5 19"/>',2.2)+'</button></div>'+
+   '<div class="scr-body">'+
+   '<div class="pw-eb">'+p.eb+'</div><h2 class="pw-h" data-hl="head">'+headline(i)+'</h2>'+
+   '<div class="pw-chip"><span>You follow: <b>'+c.picks.map(short).join(' · ')+'</b></span></div>'+
+   '<p class="pw-sub">Join a growing community of independent thinkers and get behind the headlines with unique analysis and exclusive access to our trusted journalists.</p>'+
+   '<div class="tier" data-hl="tier"><button class="'+(t==='s'?'on':'')+'" data-act="tier" data-t="s">Standard Access</button><button class="'+(t==='a'?'on':'')+'" data-act="tier" data-t="a">All Access</button><span class="mp">MOST POPULAR</span></div>'+
+   '<div class="plans" data-hl="plans">'+planCard(t,'y',y,'SAVE '+pr.save+' A YEAR')+planCard(t,'m',!y)+'</div>'+
+   '<div class="proof" data-hl="proof"><div class="st"><i>★★★★★</i><span>4.5 from 9K ratings on the App Store</span></div><p>“A trustworthy and reliable source”</p><small>Mike, Independent Member</small></div>'+
+   '<div class="wyg">What you get</div><div class="bl" data-hl="bens">'+leadRows+benRows(rest,t)+'</div>'+legal()+'</div>'+
+   '<div class="scr-foot sep"><button class="cbtn" data-act="buy">Become a member now</button><p class="fprice">1,00 € for 6 months, then '+(y?pr.y+' a year':pr.m+' a month')+'</p><p class="fcan">Cancel anytime</p><p class="flog">Already a member? <u>Log in</u> or <u>Restore purchases</u></p></div></div>';
+}
+function scrToday(i){
+  var c=COL[i], t=c.tdt||'s', per=c.tdp||'m', pr=PRICE[t];
+  return sb(1)+'<div class="sheet"><i class="grab"></i><div class="scr-top"><button class="xbtn" data-act="tx" aria-label="Close">'+SV('<path d="M5 5l14 14M19 5 5 19"/>',2.2)+'</button></div>'+
+   '<div class="scr-body"><h2 class="pw-h" style="font-size:40px;margin-top:0">Become a member</h2>'+
+   '<p class="pw-sub" style="font-size:16px">Join a growing community of independent thinkers and get behind the headlines with unique analysis, exclusive access to our trusted journalists, and so much more.</p>'+
+   '<div class="tier"><button class="'+(t==='s'?'on':'')+'" data-act="ttier" data-t="s">Standard Access</button><button class="'+(t==='a'?'on':'')+'" data-act="ttier" data-t="a">All Access</button></div>'+
+   '<div class="plans">'+planCard(t,'m',per==='m').replace('data-act="plan"','data-act="tplan"')+planCard(t,'y',per==='y').replace('data-act="plan"','data-act="tplan"')+'</div>'+
+   '<div class="wyg">What you get</div><div class="bl">'+benRows(BORD,t)+'</div>'+legal()+
+   '<div class="cap-today">As recorded: after seven tour screens and the tracking prompt on the home feed, this sheet opens on Standard Monthly.</div></div>'+
+   '<div class="scr-foot sep"><button class="cbtn" data-act="tbuy">Become a member now</button><p class="fcan">Cancel anytime</p><p class="flog">Already a member? <u>Log in</u> or <u>Restore purchases</u></p></div></div>';
+}
+function scrHome(i){
+  return sb()+hmTop()+'<div class="hchips"><span class="on">NEWS</span><span>MEMBERSHIP</span><span>SPORT</span><span>VOICES</span></div>'+
+   '<div class="scr-body"><div class="edp">Editor’s picks '+SV('<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>')+'</div>'+
+   '<div class="edc"><b>1</b><span>‘Common law marriage’ is a myth – but a new ‘three-year couple’ law could change cohabiting rights</span></div>'+
+   '<div class="hero2"><img src="img/sl-headlines.jpg" alt="" style="height:150px;object-fit:cover;object-position:50% 64%;transform:scale(1.9);transform-origin:50% 64%"><div><small>TRAVEL</small>Barcelona is overcrowded – is it still possible to be a good tourist?</div></div></div>'+
+   '<div class="tabbar"><div class="on">'+SV('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6"/>')+'Latest</div><div>'+SV('<rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11M13.5 10.5v6M10.5 13.5h6"/>')+'My News</div><div>'+SV('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 8h5v5H7zM15 8h2M15 12h2M7 16h10"/>')+'Newspaper</div><div>'+SV('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>')+'Puzzles</div><div>'+SV('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12h8M8 15h8"/>')+'Menu</div></div>';
+}
+
+/* which screen each phone shows for a step */
+function stepScr(st,i){ return st==='arrive'?'ad':st; }
+var OBS={welcome:1,att:1,tour:1,pick:1,load:1};
+function phoneHTML(i){
+  var c=COL[i], s=c.scr, inner, cls='';
+  if(s==='ad') inner=scrAd(i); else if(s==='welcome') inner=scrWelcome(i); else if(s==='att') inner=scrAtt(i); else if(s==='tour') inner=scrTour(i);
+  else if(s==='pick') inner=scrPick(i); else if(s==='load') inner=scrLoad(i); else if(s==='feed') inner=scrFeed(i);
+  else if(s==='today') inner=scrToday(i); else if(s==='home') inner=scrHome(i); else inner=scrPW(i);
+  if(OBS[s]) cls=' ob'; else if(s==='feed'||s==='home') cls=' app';
+  return '<div class="phone'+(G.theme==='light'?' lt':'')+'"><section class="scr'+cls+'" data-s="'+s+'">'+inner+'<div class="toast"></div></section></div>';
+}
+function drawCol(i,keep){
+  var box=$('#trio .tcol[data-i="'+i+'"] .pbox'); if(!box) return;
+  var ph=box.querySelector('.phone'), b=box.querySelector('.scr-body'), y=b?b.scrollTop:0;
+  var tmp=document.createElement('div'); tmp.innerHTML=phoneHTML(i);
+  if(ph) box.replaceChild(tmp.firstChild,ph); else box.insertBefore(tmp.firstChild,box.firstChild);
+  if(keep){ var nb=box.querySelector('.scr-body'); if(nb) nb.scrollTop=y; }
+  if(COL[i].scr==='load') runLoad(i);
+}
+function go(i,s){ var c=COL[i]; clearTimeout(c.lt); c.scr=s; if(s==='load') c.ld=0; if(s==='tour') c.si=0; drawCol(i); }
+function runLoad(i){
+  var c=COL[i], n=loadLines(i).length, k=walk.on?0.55:1;
+  clearTimeout(c.lt);
+  c.lt=setTimeout(function step(){
+    if(c.scr!=='load') return;
+    if(c.ld<n){ c.ld++; var box=$('#trio .tcol[data-i="'+i+'"]'); $$('.ld-list div',box).forEach(function(d,j){ d.classList.toggle('ok',j<c.ld); }); var bar=$('.ld-bar i',box); if(bar) bar.style.width=Math.round(100*c.ld/n)+'%'; c.lt=setTimeout(step,620*k); }
+    else { c.lt=setTimeout(function(){ if(c.scr==='load') go(i,'feed'); },500*k); }
+  },420*k);
+}
+function pillText(i){ return 'Follows '+COL[i].picks.map(short).join(' · '); }
+function renderTrio(){
+  $('#trio').innerHTML=PH.map(function(p,i){
+    return '<div class="tcol" data-i="'+i+'" style="--ring:'+p.ring+'"><div class="apill"><span class="mt">'+p.mt+'</span><span class="tx">'+pillText(i)+'</span></div><div class="pbox"><i class="finger"></i></div><div class="tlab"><b>'+p.lab[0]+'</b><span>'+p.lab[1]+'</span></div></div>';
+  }).join('');
+  PH.forEach(function(p,i){ drawCol(i); });
+}
+function paintSteps(){ $$('#steps button').forEach(function(b){ b.classList.toggle('on',b.dataset.st===G.step); }); $('#stcap').innerHTML=TCAP[G.step]||''; $$('#trio .tcol').forEach(function(t){ t.classList.toggle('ring',G.step!=='today'); }); }
+function setStep(st){ G.step=st; PH.forEach(function(p,i){ initCol(i); COL[i].scr=stepScr(st,i); }); paintSteps(); PH.forEach(function(p,i){ clearTimeout(COL[i].lt); drawCol(i); $('#trio .tcol[data-i="'+i+'"] .apill .tx').textContent=pillText(i); }); }
+function toast(i,m){ var e=$('#trio .tcol[data-i="'+i+'"] .toast'); if(!e) return; e.textContent=m; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('show'); },1900); }
+
+/* taps inside a phone change only that phone */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]'); if(!t) return; var col=t.closest('.tcol'); if(!col) return;
+  var i=+col.dataset.i, c=COL[i], a=t.dataset.act;
+  if(a==='install') go(i,'welcome');
+  else if(a==='wnext') go(i,'att');
+  else if(a==='attok'||a==='attno') go(i,'tour');
+  else if(a==='tnext'){ if(c.si<PH[i].order.length-1){ c.si++; drawCol(i); } else go(i,'pick'); }
+  else if(a==='g'){ var k=t.dataset.g, j=c.picks.indexOf(k); if(j>-1) c.picks.splice(j,1); else c.picks.push(k); drawCol(i,true); $('.apill .tx',col).textContent=pillText(i); }
+  else if(a==='pnext'){ if(c.picks.length) go(i,'load'); }
+  else if(a==='fnext') go(i,'pw');
+  else if(a==='plan'){ c.plan=t.dataset.p; drawCol(i,true); }
+  else if(a==='tier'){ c.tier=t.dataset.t; drawCol(i,true); }
+  else if(a==='tplan'){ c.tdp=t.dataset.p; drawCol(i,true); }
+  else if(a==='ttier'){ c.tdt=t.dataset.t; drawCol(i,true); }
+  else if(a==='buy'||a==='tbuy') toast(i,'Apple’s purchase sheet opens here');
+  else if(a==='x'){ go(i,'home'); toast(i,'Closed straight into the app. No second paywall.'); }
+  else if(a==='tx') toast(i,'Today ✕ closes into the home feed');
+});
+
+function fit(){ var w=document.documentElement.clientWidth||innerWidth; if(w<300) w=Math.max(w,(screen&&screen.width)||390,320); var sc=w>=1240?0.8:w>=900?(w-160)/(3*390):(w-48)/390; sc=Math.min(0.8,Math.max(0.42,sc)); $('#trio').style.setProperty('--sc',sc.toFixed(3)); }
+
+/* ---- idea cards and list ---- */
+function ideaRow(d){ return '<div class="row"><span class="out">'+d.o+' <small>'+d.u+'</small></span><span class="see">See it on the phones →</span></div>'; }
+$('#ideas').innerHTML=IDEAS.map(function(d,i){ return '<div class="idea" data-idea="'+i+'"><div class="n">Idea '+(i+1)+' of 5</div><h3>'+d.t+'</h3><p>'+d.p+'</p>'+ideaRow(d)+'<div class="kept">'+d.kept+'</div></div>'; }).join('');
+$('#list').innerHTML=IDEAS.map(function(d,i){ return '<div class="it" data-idea="'+i+'"><div class="em">0'+(i+1)+'</div><div><h3>'+d.t+'</h3><p>'+d.p+'</p>'+ideaRow(d)+'</div></div>'; }).join('');
+function showIdea(n){
+  var d=IDEAS[n]; stopWalk(); showView('pw'); setStep(d.st);
+  setTimeout(function(){
+    $('#trio').scrollIntoView({behavior:'smooth',block:'start'});
+    $$('#trio [data-hl="'+d.hl+'"]').forEach(function(el){
+      var b=el.closest('.scr-body'); if(b&&b!==el) b.scrollTop=Math.max(0,el.offsetTop-110);
+      el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
+    });
+  },80);
+}
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-idea]'); if(c) showIdea(+c.dataset.idea); });
+document.addEventListener('click',function(e){ var b=e.target.closest('[data-adgo]'); if(!b) return; var n=+b.dataset.adgo; stopWalk(); showView('pw'); setStep('arrive');
+  setTimeout(function(){ var col=$('#trio .tcol[data-i="'+n+'"]'); col.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}); var ph=col.querySelector('.phone'); ph.classList.remove('pulse'); void ph.offsetWidth; ph.classList.add('pulse'); },80); });
+
+/* ---- views ---- */
+function showView(v){ $$('.view').forEach(function(x){ x.classList.remove('on'); }); $('#view-'+v).classList.add('on'); $$('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); });
+  if(v!=='pw') stopWalk();
+  var q=new URLSearchParams(location.search); q.delete('open'); if(v==='pw') q.set('view','proto'); else q.delete('view'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')); scrollTo(0,0); fit(); }
+$$('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.v); }); });
+$$('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.open); }); });
+$$('#steps button').forEach(function(b){ b.addEventListener('click',function(){ stopWalk(); setStep(b.dataset.st); }); });
+$$('#theme button').forEach(function(b){ b.addEventListener('click',function(){ G.theme=b.dataset.th; $$('#theme button').forEach(function(x){ x.classList.toggle('on',x===b); }); $$('#trio .phone').forEach(function(p){ p.classList.toggle('lt',G.theme==='light'); }); }); });
+
+/* ---- the 30-second walkthrough: drives the real phones ---- */
+var walk={on:false,tok:0};
+function wait(ms,tk){ return new Promise(function(res,rej){ setTimeout(function(){ tk===walk.tok?res():rej('stop'); },ms); }); }
+function cap(t,p){ $('#dtx').textContent=t; $('#dpr').style.width=p+'%'; }
+async function tap(i,sel,tk){
+  var col=$('#trio .tcol[data-i="'+i+'"]'), box=$('.pbox',col), el=$(sel,box), f=$('.finger',box); if(!el) return;
+  var b=box.getBoundingClientRect(), r=el.getBoundingClientRect();
+  f.classList.add('on'); f.style.left=(r.left-b.left+r.width/2)+'px'; f.style.top=(r.top-b.top+r.height/2)+'px';
+  await wait(380,tk); f.classList.add('press'); await wait(120,tk); f.classList.remove('press'); el.click(); await wait(160,tk);
+}
+function others(s){ PH.forEach(function(p,i){ if(i!==0) go(i,s); }); }
+async function scrollTo2(i,sel,tk){ var box=$('#trio .tcol[data-i="'+i+'"] .pbox'), b=$('.scr-body',box), el=$(sel,box); if(!b||!el) return; var to=Math.max(0,el.offsetTop-90), fr=b.scrollTop, t0=performance.now(); while(true){ var k=Math.min(1,(performance.now()-t0)/600); b.scrollTop=fr+(to-fr)*(1-Math.pow(1-k,3)); if(k>=1) break; await wait(16,tk); } }
+async function startWalk(){
+  stopWalk(); var tk=++walk.tok; walk.on=true; showView('pw'); $('#dcap').classList.add('on'); $('#wt').classList.add('on'); $('#wt').textContent='■ Stop walkthrough';
+  var t0=performance.now();
+  try{
+    setStep('arrive'); $('#trio').scrollIntoView({behavior:'smooth',block:'center'});
+    cap('Three installs, one from each ad group: Meta’s £1 feed, Google’s perks video, Google’s puzzles.',5); await wait(1700,tk);
+    await tap(0,'[data-act=install]',tk); others('welcome');
+    cap('“Independent Thinkers Welcome”, untouched.',14); await wait(900,tk);
+    await tap(0,'[data-act=wnext]',tk); others('att');
+    cap('Tracking is asked right away now, not on the home feed, so every install is tied to its ad.',24); await wait(1300,tk);
+    await tap(0,'[data-act=attok]',tk); others('tour');
+    cap('Your tour, in the order of the ad. The puzzles install sees puzzles first.',34); await wait(1100,tk);
+    await tap(0,'[data-act=tnext]',tk); PH.forEach(function(p,i){ if(i) { COL[i].si=1; drawCol(i); } }); await wait(700,tk);
+    PH.forEach(function(p,i){ go(i,'pick'); });
+    cap('“Personalise your feed” is a real choice now, with your My News chips.',46); await wait(800,tk);
+    await tap(0,'[data-g="Culture - Film"]',tk); await wait(450,tk); await tap(0,'[data-g="Culture - Film"]',tk); await wait(300,tk);
+    await tap(0,'[data-act=pnext]',tk); others('load');
+    cap('The wait names each topic and writer they picked.',58); await wait(2900,tk);
+    PH.forEach(function(p,i){ if(COL[i].scr!=='feed') go(i,'feed'); });
+    cap('My News, already following their picks, before membership is asked.',68); await wait(1400,tk);
+    await tap(0,'[data-act=fnext]',tk); others('pw');
+    cap('Become a member names their topics. The perks install opens on All Access.',78); await wait(2100,tk);
+    await Promise.all(PH.map(function(p,i){ return scrollTo2(i,'[data-hl=tier]',tk); }));
+    cap('Annual ticked, with the 45 € it saves, and your 4.5 stars under the plans.',88); await wait(600,tk);
+    await tap(0,'[data-p=m]',tk); await wait(450,tk); await tap(0,'[data-p=y]',tk); await wait(1100,tk);
+    cap('✕ goes straight into the app. No second paywall.',96); await tap(0,'[data-act=x]',tk); await wait(1900,tk);
+    cap('That’s the flow. Tap any phone to try it yourself.',100); console.log('walkthrough ms',Math.round(performance.now()-t0));
+    await wait(1200,tk); stopWalk(); setStep('pw');
+  }catch(e){}
+}
+function stopWalk(){ if(!walk.on) return; walk.on=false; walk.tok++; $('#dcap').classList.remove('on'); $('#wt').classList.remove('on'); $('#wt').textContent='▶ 30-second walkthrough'; $$('.finger').forEach(function(f){ f.classList.remove('on'); }); }
+$$('[data-walk]').forEach(function(b){ b.addEventListener('click',function(){ if(walk.on&&b.id==='wt'){ stopWalk(); return; } startWalk(); }); });
+document.addEventListener('pointerdown',function(e){ if(!walk.on||!e.isTrusted) return; if(e.target.closest('#wt')) return; if(e.target.closest('#trio,#steps,#theme,.tabs,.nav')) stopWalk(); },true);
+
+/* hero: their own headlines run across, like the news they break */
+(function(){ var hl=['‘Common law marriage’ is a myth','Barcelona is overcrowded','5 things you need to know today','The opportunity divide','This tranquil Swedish city is perfect for a foodie break','Inside Politics And Power','In The Room','Lesson from No 10','Music Box','Independent Thinkers Welcome','Play daily puzzles','Join the conversation'], h='';
+  hl.forEach(function(t,k){ h+='<span style="top:'+(6+k*7.6)+'%;animation-duration:'+(18+(k*7)%13)+'s;animation-delay:-'+((k*3.7)%16).toFixed(1)+'s;font-size:'+(20+(k*5)%14)+'px">'+t+'</span>'; }); $('#ticker').innerHTML=h; })();
+
+PH.forEach(function(p,i){ COL[i].scr=stepScr(G.step,i); });
+renderTrio(); fit(); paintSteps(); addEventListener('resize',fit); addEventListener('load',fit); addEventListener('pageshow',fit); if(window.ResizeObserver) new ResizeObserver(fit).observe(document.documentElement);
+(function(){ var q=new URLSearchParams(location.search); if(q.get('view')==='proto'||q.get('open')==='proto') showView('pw'); if(q.get('step')) setStep(q.get('step')); })();
+</script>
+<script>
+/* GitHub Pages lets browsers keep this page for 10 minutes; if a newer build is live, reload onto it */
+var BUILD='i1';
+fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(h){
+  var m=h.match(/var BUILD='([^']+)'/); if(m && m[1]!==BUILD){ var q=new URLSearchParams(location.search); q.set('v',m[1]); location.replace(location.pathname+'?'+q.toString()); }
+}).catch(function(){});
+</script>
+</body>
+</html>

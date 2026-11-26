@@ -1,0 +1,23 @@
+{
+  "flows": [
+    { "channel": "Meta", "headline": "Independent Thinkers Welcome", "paywall_opens_on": "Standard Access Annual", "note": "Become a member names the topics they follow: Go behind the headlines on Climate News and Business" },
+    { "channel": "Google video (membership perks)", "headline": "Independent Thinkers Welcome", "paywall_opens_on": "All Access Annual", "note": "opens on All Access, tagged Most popular, with Ask Me Anything and bonus episodes first" },
+    { "channel": "Google video (puzzles)", "headline": "Independent Thinkers Welcome", "paywall_opens_on": "Standard Access Annual", "note": "the tour opens on puzzles, and Become a member leads with Daily puzzles" }
+  ],
+  "prices": {
+    "standard_monthly": "12,00 €", "standard_yearly": "99,00 €",
+    "all_access_monthly": "17,00 €", "all_access_yearly": "149,99 €",
+    "trial": "1,00 € for 6 months",
+    "source": "The Independent iOS app, euro storefront, recorded November 2026; ads say 6 months for £1"
+  },
+  "today": { "text": "every install taps NEXT through seven tour screens, meets the tracking prompt on the home feed, then Become a member opens on Standard Monthly", "source": "audit_frames" },
+  "asks": [],
+  "rebuild": "Personalise your feed becomes the real topic and writer picker, and Become a member names their topics and opens on the tier their ad sold",
+  "ideas": [
+    { "n": 1, "title": "Turn “Personalise your feed” into the real picker", "screen": "Topics", "outcome": "CR +8–20%" },
+    { "n": 2, "title": "Name their topics on Become a member", "screen": "Membership", "outcome": "CR +15–20%" },
+    { "n": 3, "title": "Open on the tier the ad sold", "screen": "Membership", "outcome": "ARPU +5–10%" },
+    { "n": 4, "title": "Tick Annual and show the 45 € it saves", "screen": "Membership", "outcome": "ARPU +10–15%" },
+    { "n": 5, "title": "Put your 4.5 stars next to the plans", "screen": "Membership", "outcome": "CR +10–15%" }
+  ]
+}
